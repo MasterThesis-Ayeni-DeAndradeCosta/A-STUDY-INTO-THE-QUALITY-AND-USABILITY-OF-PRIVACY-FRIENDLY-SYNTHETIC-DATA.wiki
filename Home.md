@@ -5,8 +5,12 @@ Welcome to the **official Wiki** for the **Master Thesis** project:
 
 This Wiki serves as a **central hub for documentation**, detailing the research problem, methodology, experiments, and findings.
 
-## 📂 Table of Contents
+# 📑 Table of Contents
+
 - [🏠 Home](Home)
+- [🔐 Anonymous Data](Anonymous-Data)
+- [🤖 Synthetic Data](Synthetic-Data)
+- [🔄 Hybrid Solution](Hybrid-Solution)
 - [📊 Benchmarks](Benchmarks)
 - [📂 Datasets](Datasets)
 - [📜 Research Material](Research-Material)
