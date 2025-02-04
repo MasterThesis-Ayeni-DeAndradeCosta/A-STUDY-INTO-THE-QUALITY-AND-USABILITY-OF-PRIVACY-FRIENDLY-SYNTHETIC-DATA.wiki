@@ -1,0 +1,2 @@
+## 🔍 What is Synthetic Data?
+Synthetic data is **artificially generated data** that mimics the statistical properties of real datasets without exposing actual records. It is often used as an alternative to real-world data for privacy-sensitive applications.
