@@ -8,12 +8,13 @@ This Wiki serves as a **central hub for documentation**, detailing the research 
 # 📑 Table of Contents
 
 - [🏠 Home](Home)
+- [📜 Research Material](Research-Material)
+- [📂 Datasets](Datasets)
 - [🔐 Anonymous Data](Anonymous-Data)
 - [🤖 Synthetic Data](Synthetic-Data)
 - [🔄 Hybrid Solution](Hybrid-Solution)
 - [📊 Benchmarks](Benchmarks)
-- [📂 Datasets](Datasets)
-- [📜 Research Material](Research-Material)
+
 
 ## 📌 About This Project
 The increasing demand for data in the industry is hindered by privacy concerns. While synthetic data offers a potential solution, privacy leaks remain a challenge.  
