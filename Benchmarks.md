@@ -6,7 +6,6 @@ This page provides an overview of the **benchmarking framework** used in our Mas
 
 The goal of this framework is to **systematically evaluate different anonymization and synthetic data techniques** while ensuring that all components are **modular** and interchangeable.
 
----
 
 ## 🔹 Framework Structure
 The framework consists of **four main components**:
@@ -28,14 +27,11 @@ The framework consists of **four main components**:
    - Compares model performance across datasets.  
    - Measures privacy risks and information loss.  
 
----
-
 ## 🔹 Key Features
 ✅ **Fully Modular** – Each component can be swapped out.  
 ✅ **Supports Multiple Anonymization & Synthetic Data Methods** – Allows flexible testing.  
 ✅ **Reusable for Future Experiments** – Designed as a **benchmarking framework**, not just a single experiment.  
 
----
 
 ## 🔹 How to Use This Framework
 1️⃣ Choose a **dataset** (e.g., Regensburg Pediatric Appendicitis, Bank Marketing).  
