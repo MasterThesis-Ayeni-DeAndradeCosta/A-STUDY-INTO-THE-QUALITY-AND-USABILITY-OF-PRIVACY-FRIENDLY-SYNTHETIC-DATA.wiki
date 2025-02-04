@@ -1,0 +1,1 @@
+Our Hybrid Solution combines the use of Anonymous Data and Synthetic Data
