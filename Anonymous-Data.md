@@ -1,0 +1,2 @@
+## 🔍 What is Anonymous Data?
+Anonymous data refers to data that has been processed in such a way that **individual identities cannot be re-identified**. It ensures privacy protection by removing or generalizing personally identifiable information.
