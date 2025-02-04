@@ -1,4 +1,4 @@
-# 📖 A Study on the Quality and Usability of Privacy-Friendly Synthetic Data
+# A Study on the Quality and Usability of Privacy-Friendly Synthetic Data
 Welcome to the **official Wiki** for the **Master Thesis** project:  
 **"A Study on the Quality and Usability of Privacy-Friendly Synthetic Data"**
 
