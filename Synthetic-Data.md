@@ -1,8 +1,7 @@
-# 🔬 What is Synthetic Data?
+## 🔬 What is Synthetic Data?
 
 Synthetic data is **artificially generated data** that mimics the statistical properties of real datasets without exposing actual records. It is often used as an alternative to real-world data for **privacy-sensitive applications**.
 
----
 
 ## 🛠 How is Synthetic Data Generated?
 
@@ -13,8 +12,6 @@ Synthetic data is generated using **machine learning models** that learn the str
 - **Rule-based approaches** (e.g., domain-specific synthetic data generation)
 
 In this project, we use **SDV (Synthetic Data Vault)**, a Python-based library, to generate privacy-friendly synthetic data.
-
----
 
 ## 📌 Synthetic Data Methods Used
 
@@ -33,22 +30,21 @@ In this project, we use **SDV (Synthetic Data Vault)**, a Python-based library, 
 - Captures **latent representations** of real datasets.
 - Performs well on datasets with mixed data types.
 
----
 
-## 📊 Evaluation Metrics for Synthetic Data
+## Evaluation Metrics for Synthetic Data
 
 To ensure synthetic data maintains **usefulness** and **privacy**, we evaluate it using these metrics:
 
-### ✅ **1. Fidelity (Similarity to Real Data)**
+### **1. Fidelity (Similarity to Real Data)**
 - **Statistical distance metrics** (e.g., KSComplement, TVComplement)
 - **Boxplots & Distribution Comparisons**
 
-### 🔒 **2. Privacy (Risk Assessment)**
+### **2. Privacy (Risk Assessment)**
 - **Membership inference attack resistance**
 - **Re-identification risk analysis**
 - Tools: **Anonymeter, ARX Privacy Models**
 
-### ⚡ **3. Utility (Performance in ML Models)**
+### **3. Utility (Performance in ML Models)**
 - Train ML models on **synthetic vs. real data** and compare accuracy.
 - Evaluate synthetic dataset's predictive power for downstream tasks.
 
