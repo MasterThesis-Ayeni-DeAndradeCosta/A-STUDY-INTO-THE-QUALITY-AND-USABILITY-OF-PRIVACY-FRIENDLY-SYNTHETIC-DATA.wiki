@@ -1,70 +1,69 @@
 
-## 📌 Overview
-The **Synthesization Pipeline** is responsible for generating **privacy-friendly synthetic data** using machine learning models. It processes real-world datasets and creates artificial data that retains the statistical properties of the original while minimizing privacy risks.
+## Overview
+The **Synthesization Pipeline** is designed to generate **privacy-friendly synthetic data**, process real-world datasets, train machine learning models, and compare their performance on both original and synthetic data. The primary goal is to **assess the utility of synthetic data** while ensuring it preserves the statistical properties of real data.
 
-This pipeline is a key component of the **Hybrid Solution**, enabling the evaluation of different **synthesization models** and their impact on utility and privacy.
+This pipeline follows a **modular and interchangeable approach**, allowing different **synthesization methods, anonymization techniques, and machine learning models** to be swapped in and out for benchmarking purposes.
 
-## 🔧 Pipeline Components
 
-The pipeline is **modular and interchangeable**, allowing different synthesization techniques to be tested. It consists of the following components:
+## How the Pipeline Works
+The pipeline follows a structured **five-step** process:
 
-### 1️⃣ **Preprocessing**
-   - **Purpose:** Prepares raw datasets for synthetic data generation.
-   - **Steps:**
-     - Data cleaning and normalization.
-     - Handling categorical and numerical features.
-     - Splitting the dataset into **training and test sets**.
-     - Formatting data to be compatible with synthetic models.
+1. **Generate Synthetic Data**
+2. **Preprocess Data (Original and Synthetic)**
+3. **Train Machine Learning Models**
+4. **Evaluate Model Performance**
+5. **Visualize Results**
 
-### 2️⃣ **Synthetic Data Generation**
-   - **Purpose:** Generates synthetic data using multiple models.
-   - **Methods Used:**
-     - **Gaussian Copula Model** – Captures dependencies from marginal distributions.
-     - **CTGAN (Conditional Tabular GAN)** – Works well with complex relationships and imbalanced categorical variables.
-     - **TVAE (Tabular Variational Autoencoder)** – Handles structured tabular data effectively.
-   - Each method can be **swapped in or out**, allowing for comparison of different approaches.
+Each step is designed to ensure the integrity, usability, and comparability of synthetic data for machine learning applications.
 
-### 3️⃣ **Postprocessing**
-   - **Purpose:** Ensures synthetic data is properly formatted and validated.
-   - **Steps:**
-     - Reverse transformations (e.g., decoding categorical variables).
-     - Quality checks and feature distribution comparisons.
-     - Preparing data for downstream evaluation.
+## 🔹 1. Generate Synthetic Data
+- The pipeline **loads the original dataset** from a specified file path.
+- It **cleans the dataset** by removing missing values.
+- Metadata is detected using **SingleTableMetadata** from the **SDV (Synthetic Data Vault)** library.
+- The system checks whether a **pre-trained synthesizer** exists for the dataset:
+  - If found, the trained synthesizer is **loaded**.
+  - If not, a **new synthesizer** is trained using **CTGAN (Conditional Tabular GAN)**.
+- The trained synthesizer generates **synthetic data** that mimics the statistical properties of the original dataset.
 
-### 4️⃣ **Evaluation & Validation**
-   - **Purpose:** Measures the **utility and privacy** of the generated synthetic data.
-   - **Utility Metrics:**
-     - Comparison with real data distributions.
-     - Performance of machine learning models trained on synthetic data.
-   - **Privacy Metrics:**
-     - Identifying risks of **membership inference attacks**.
-     - Assessing privacy leakage using statistical analysis.
+## 🔹 2. Preprocess Data (Original and Synthetic)
+- The **original dataset** is split into **training and test sets** using `train_test_split`.
+- The **synthetic dataset** is not split, as it is **only used for training**.
+- **Categorical features** in both datasets are **one-hot encoded** to ensure compatibility with machine learning models.
+
+## 🔹 3. Train Machine Learning Models
+The following **supervised learning models** are trained separately on both **original and synthetic datasets**:
+
+- **Logistic Regression**
+- **K-Nearest Neighbors (KNN)**
+- **Random Forest**
+- **Decision Tree**
+- **Support Vector Machine (SVM)**
+
+Each model is **trained independently** and stored in a structured dictionary for further evaluation.
+
+## 🔹 4. Evaluate Model Performance
+Each trained model is evaluated based on:
+
+- **Cross-validation accuracy** – Measures how well the model generalizes.
+- **Precision, Recall, and F1-score** – Assesses class balance and predictive performance.
+
+The evaluation results are compiled into a **DataFrame** for structured comparison.
+
+## 🔹 5. Visualize Results
+- The **performance of models trained on original vs. synthetic data** is compared.
+- **Bar charts** are generated to analyze:
+  - **Accuracy scores** for original vs. synthetic data.
+  - **Precision scores** for original vs. synthetic data.
+- A **detailed performance table** is printed to highlight key findings.
 
 ---
 
-## 🔄 **Workflow**
-1️⃣ **Input:** A real dataset is loaded and preprocessed.  
-2️⃣ **Processing:** The dataset is fed into one of the synthesization models.  
-3️⃣ **Output:** Synthetic data is generated, postprocessed, and evaluated.  
-4️⃣ **Benchmarking:** The synthetic dataset is tested against anonymized and original datasets in **ML models**.
-
-## 🚀 **Modularity & Extensibility**
-- The pipeline allows **swapping different synthesis models**.
-- Supports multiple configurations and datasets.
-- Can be extended to include **new synthetic data models**.
-
-## 🛠 **Implementation Details**
-The synthesization process is implemented using the **SDV (Synthetic Data Vault) library** in Python. Below is an example of how CTGAN is used:
+## How the Pipeline is Used
+The full pipeline can be executed using:
 
 ```python
-from sdv.tabular import CTGAN
-
-# Load data
-data = load_dataset("example.csv")
-
-# Train CTGAN model
-ctgan = CTGAN()
-ctgan.fit(data)
-
-# Generate synthetic data
-synthetic_data = ctgan.sample(num_rows=1000)
+run_pipeline(
+    original_dataset_path="../datasets/original/studentPerformance.csv",
+    separator=";",
+    target_column="Target"
+)
