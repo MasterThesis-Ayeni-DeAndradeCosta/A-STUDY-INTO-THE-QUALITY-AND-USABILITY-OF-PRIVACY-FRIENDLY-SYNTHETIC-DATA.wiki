@@ -19,13 +19,27 @@ Each folder serves a specific purpose, organizing scripts, data, and documentati
 
 ### **2️⃣ notebooks/**
 - Contains **Jupyter notebooks** for testing, visualization, and exploratory analysis.
-- **Pipeline.ipynb** runs the full **data processing workflow**.
+- **`Pipeline.ipynb`** runs the full **data processing workflow**.
 
 ### **3️⃣ src/**
-- **dataOperations/** → Data pre-processing scripts.
-- **modelOperations/** → Machine Learning model training and evaluation.
-- **synthesizers/** → Code for **synthetic data generation**.
-- **visualization/** → Scripts to visualize dataset statistics.
+This folder contains all core scripts for **data processing, model training, synthetic data generation, and evaluation**.
+
+#### 📌 **dataOperations/**
+- **`generate_synthetic_data()`** → Generates synthetic data from real datasets using SDV models.
+- **`evaluate_synthetic_data()`** → Assesses the statistical similarity between original and synthetic datasets.
+
+#### 📌 **modelOperations/**
+- **`prepare_original_data()`** → Cleans and splits original datasets for ML training.
+- **`prepare_synthetic_data()`** → Processes synthetic data for ML training.
+- **`encode_categorical_features()`** → One-hot encodes categorical features to ensure compatibility with ML models.
+- **`train_models()`** → Trains multiple ML models on both original and synthetic datasets.
+- **`evaluate_models()`** → Computes accuracy, precision, recall, and F1-score for each model.
+
+#### 📌 **synthesizers/**
+- **`CTGAN`**, **`Gaussian Copula`**, **`TVAE`** → Models for generating synthetic tabular data.
+
+#### 📌 **visualization/**
+- **`visualize_model_performance()`** → Plots accuracy and precision comparisons between models trained on real vs. synthetic data.
 
 ### **4️⃣ outputs/**
 - Stores results, graphs, or generated files.
