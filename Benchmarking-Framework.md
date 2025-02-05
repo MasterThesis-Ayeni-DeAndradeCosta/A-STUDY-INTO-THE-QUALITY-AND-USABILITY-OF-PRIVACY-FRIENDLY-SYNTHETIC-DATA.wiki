@@ -1,4 +1,3 @@
-# Benchmarking Framework 
 
 ## 🔹 Introduction
 This page provides an overview of the **benchmarking framework** used in our Master Thesis:  
