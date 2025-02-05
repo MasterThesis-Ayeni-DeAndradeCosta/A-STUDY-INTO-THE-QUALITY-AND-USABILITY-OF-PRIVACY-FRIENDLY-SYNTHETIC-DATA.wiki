@@ -6,7 +6,7 @@
 - [Datasets](Datasets)
 
 ## 🏗️ Framework & Benchmarks
-  - [Benchmarking Framework](Benchmarking Framework)
+ - [Benchmarking Framework](Benchmarking-Framework)
 
 ## 🖥️ Codebase
 - [Code Overview](Code-Overview)
