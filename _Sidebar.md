@@ -14,6 +14,7 @@
   - [Handling Large Files](Code-Overview#handling-large-files)
   - [Project Structure](Code-Overview#project-structure)
   - [Components](Code-Overview#components)
+- [Preprocessing](Preprocessing)
 - [Synthesization Pipeline](Synthesization-Pipeline)
 
 ## 🔍 Hybrid Solution
