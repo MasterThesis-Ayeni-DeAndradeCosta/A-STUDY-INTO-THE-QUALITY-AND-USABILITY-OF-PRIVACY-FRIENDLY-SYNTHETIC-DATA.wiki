@@ -47,7 +47,8 @@ This folder contains all core scripts for **data processing, model training, syn
 ### **5️⃣ tests/**
 - Unit tests for code validation and reproducibility.
 
-##Data Anonymization Using ARX
+## Data Anonymization Using ARX
+
 This project utilizes the ARX anonymization framework to anonymize datasets while preserving privacy. The goal is to apply k-anonymity and other privacy models to prevent the re-identification of individuals based on quasi-identifiers. By generalizing or suppressing sensitive data, the anonymized dataset remains useful for analysis while complying with privacy regulations.
 
 ### Dataset Handling
