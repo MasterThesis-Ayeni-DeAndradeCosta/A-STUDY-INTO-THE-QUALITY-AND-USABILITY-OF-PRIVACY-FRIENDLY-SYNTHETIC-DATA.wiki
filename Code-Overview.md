@@ -75,9 +75,10 @@ An ARXAnonymizer instance is created to process the dataset, applying a privacy 
 ### Evaluating Anonymization
 Once anonymization is complete, the program provides key metrics to assess data quality:
 
-Generalization levels applied to each attribute.
-Information loss caused by anonymization.
-Suppression rate indicating the percentage of records removed.
+- Generalization levels applied to each attribute.
+- Information loss caused by anonymization.
+- Suppression rate indicating the percentage of records removed.
+
 Finally, the anonymized dataset is saved as a new CSV file, preserving the structure of the original data while ensuring privacy compliance.
 
 
