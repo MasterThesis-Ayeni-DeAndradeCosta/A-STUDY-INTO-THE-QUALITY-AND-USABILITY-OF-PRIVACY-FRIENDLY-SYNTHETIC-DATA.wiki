@@ -7,7 +7,7 @@ The framework consists of **four main components**, each handling a critical asp
 1️⃣ **Preprocessing Component** – Data preparation and standardization.  
 2️⃣ **Three Parallel Pipelines** – Anonymization, synthetic data generation and the hybrid solution.  
 3️⃣ **Utility Component** – Machine learning evaluation.  
-4️⃣ **Analysis Component** – Privacy vs. utility assessment.
+4️⃣ **Analysis Component** – Comparing the utility of the three pipelines.
 
 Each of these components is detailed in the sections below.
 
@@ -53,7 +53,7 @@ To encode categorical values, we consider leveraging the following GitHub tools:
   
 
 ## 🔹Three Parallel Pipelines
-This section describes the **two parallel approaches** used to process the data:  
+This section describes the **three parallel approaches** used to process the data:  
 1️⃣ **Anonymization Pipeline**  
 2️⃣ **Synthetic Data Pipeline**  
 3️⃣ **Hybrid Solution Pipeline**
@@ -82,8 +82,6 @@ This component is responsible for **generating synthetic versions** of the datas
 - The number of generated rows is **configurable**, but by default, it matches the number of rows in the original dataset.
 - Uses the **SDV (Synthetic Data Vault) library** for synthetic data generation
 - _Configuring the discriminator-generator update ratio (`discriminator_steps`) could be a **future feature** to provide advanced control over GAN-based models._
-
-
 
 ### **Configurable Parameters**
 | **Parameter**           | **Description** | **Default Value** |
