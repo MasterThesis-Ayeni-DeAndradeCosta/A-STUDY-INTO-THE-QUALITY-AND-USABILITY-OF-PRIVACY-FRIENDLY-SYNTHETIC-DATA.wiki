@@ -97,7 +97,6 @@ This component is responsible for **generating synthetic versions** of the datas
 | **Batch Size**         | Controls how many samples are processed in one training step. | **32** |
 | **Number of Rows Generated** | Determines how many synthetic rows to generate. By default, it is **equal to the original dataset size**. | **Same as original dataset** |
 | **Learning Rate**      | The step size for updating model weights during training. | **0.001** |
-| **Embedding Dimension** | The size of the latent space used to encode categorical data. | **128** |
 
 
 ## 🔹 Utility Component (Machine Learning Models)
@@ -117,7 +116,6 @@ This component focuses on **evaluating how well the processed datasets** (anonym
 #### **Implementation Details**
 <!-- Add more details here -->
 
----
 
 ## 🔹 Analysis Component
 This component is designed to **compare model performance across datasets** and assess the trade-off between **privacy and utility**.
