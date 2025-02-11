@@ -83,6 +83,13 @@ This component is responsible for **generating synthetic versions** of the datas
 - Uses the **SDV (Synthetic Data Vault) library** for synthetic data generation
 - _Configuring the discriminator-generator update ratio (`discriminator_steps`) could be a **future feature** to provide advanced control over GAN-based models._
 
+### **Saving and Reloading Trained Synthesizers**
+- After training, the synthesizer model is **saved as a file**.
+- Users can **reload the trained synthesizer** instead of retraining from scratch.
+- This allows:
+  - **Faster synthetic data generation** without re-running training.
+  - **Experimenting with different sample sizes** without retraining.
+
 ### **Configurable Parameters**
 | **Parameter**           | **Description** | **Default Value** |
 |------------------------|------------------------------------------------|------------------|
