@@ -17,7 +17,6 @@ Each of these components is detailed in the sections below.
 ## 🔹 Preprocessing Component
 The preprocessing component ensures that data is cleaned and formatted properly before being used in the anonymization and synthetic data pipelines.
 
-
 ### **Main Functions**
 - Loads the original dataset.  
 - Converts it into a standardized format usable by anonymization and synthetic data methods.  
@@ -32,9 +31,12 @@ The preprocessing component ensures that data is cleaned and formatted properly 
 - Handles different delimiters (`","`, `";"`).
 - Checks for duplicate rows and removes them.
 - Ensures column names follow a consistent format.
-- Missing values can be:
-  - **Dropped** (`dropna()`)
-  - Potentially : **Imputed** (Mean, Median, Mode) using `SimpleImputer` from `sklearn`.
+- **Missing Values Handling**:
+  - **Default**: Missing values are **dropped** using `dropna()`.
+  - **Future Feature**: Users may select an **imputation strategy** instead of dropping, using `SimpleImputer` from `sklearn`:
+    - **Mean**: Replace missing values with the column's mean.
+    - **Median**: Replace missing values with the column's median.
+    - **Mode**: Replace missing values with the most frequent value.
 
 #### **2️⃣ Standardizing the Data Format**
 - The separator (`,` or `;`) is detected and handled correctly.
