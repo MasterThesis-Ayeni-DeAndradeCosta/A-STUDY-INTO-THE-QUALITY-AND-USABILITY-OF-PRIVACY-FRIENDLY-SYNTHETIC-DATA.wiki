@@ -4,8 +4,6 @@ This page provides an overview of the **benchmarking framework** used in our Mas
 
 The goal of this framework is to **systematically evaluate different anonymization and synthetic data techniques** while ensuring that all components are **modular** and interchangeable.
 
----
-
 ## 🔹 Framework Overview
 The framework consists of **four main components**, each handling a critical aspect of the benchmarking process.
 
@@ -16,20 +14,43 @@ The framework consists of **four main components**, each handling a critical asp
 
 Each of these components is detailed in the sections below.
 
----
-
 ## 🔹 Preprocessing Component
 This component is responsible for **preparing raw datasets** before they enter either the anonymization or synthetic data pipelines.
 
 ### **Main Functions**
 - Loads the original dataset.  
 - Converts it into a standardized format usable by anonymization and synthetic data methods.  
-- Splits the dataset into **training and test sets**.
-
-#### **Implementation Details**
-<!-- Add more details here -->
+- Splits the dataset into **training and test sets**.  
+- Encodes categorical values.
 
 ---
+
+### **Implementation Details**
+The preprocessing component ensures that data is cleaned and formatted properly before being used in the anonymization and synthetic data pipelines.
+
+#### **1️⃣ Loading the Dataset**
+- The dataset is loaded using **Pandas**.
+- Missing values are handled appropriately (either imputed or removed).
+- The dataset is checked for consistency.
+
+#### **2️⃣ Standardizing the Data Format**
+- Column names are normalized to a standard naming convention.
+- The separator (`,` or `;`) is detected and handled correctly.
+
+#### **3️⃣ Splitting into Training and Test Sets**
+- The dataset is split into **training (80%)** and **test (20%)** using `train_test_split` from `sklearn`.
+
+#### **4️⃣ Encoding Categorical Values**
+To encode categorical values, we consider leveraging the following GitHub tools:
+- **[Categorical Encoding by Alteryx](https://github.com/alteryx/categorical_encoding/tree/main)**  
+  - Provides various encoding techniques such as:
+    - **Leave-One-Out Encoding** – Reduces overfitting.
+    - **M-Estimate Encoding** – Balances between target mean and global mean.
+
+- **[FeatureTools by Alteryx](https://github.com/alteryx/featuretools)**  
+  - Automates feature engineering, allowing categorical variables to be transformed into meaningful representations.
+
+
 
 ## 🔹 Two Parallel Pipelines
 This section describes the **two parallel approaches** used to process the data:  
@@ -54,8 +75,6 @@ This section describes the **two parallel approaches** used to process the data:
 
 #### **Implementation Details**
 <!-- Add more details here -->
-
----
 
 ## 🔹 Utility Component (Machine Learning Models)
 This component focuses on **evaluating how well the processed datasets** (anonymized, synthetic, hybrid) preserve predictive performance.
@@ -86,14 +105,11 @@ This component is designed to **compare model performance across datasets** and 
 #### **Implementation Details**
 <!-- Add more details here -->
 
----
-
 ## 🔹 Key Features
 ✅ **Fully Modular** – Each component can be swapped out.  
 ✅ **Supports Multiple Anonymization & Synthetic Data Methods** – Allows flexible testing.  
 ✅ **Reusable for Future Experiments** – Designed as a **benchmarking framework**, not just a single experiment.  
 
----
 
 ## 🔹 Supported Datasets
 The framework is designed to handle **any structured tabular dataset**.  
@@ -106,8 +122,6 @@ Currently tested with:
 - Must be in CSV format.
 - The target column should be clearly defined.
 - Categorical features should be properly encoded.
-
----
 
 ## 🔹 How to Use This Framework
 1️⃣ Choose a **dataset** (e.g., Regensburg Pediatric Appendicitis, Bank Marketing).  
