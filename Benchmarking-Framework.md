@@ -1,14 +1,11 @@
 ## 🔹 Introduction
-This page provides an overview of the **benchmarking framework** used in our Master Thesis:  
-**"A Study on the Quality and Usability of Privacy-Friendly Synthetic Data."**
-
 The goal of this framework is to **systematically evaluate different anonymization and synthetic data techniques** while ensuring that all components are **modular** and interchangeable.
 
 ## 🔹 Framework Overview
 The framework consists of **four main components**, each handling a critical aspect of the benchmarking process.
 
 1️⃣ **Preprocessing Component** – Data preparation and standardization.  
-2️⃣ **Two Parallel Pipelines** – Anonymization and synthetic data generation.  
+2️⃣ **Three Parallel Pipelines** – Anonymization, synthetic data generation and the hybrid solution.  
 3️⃣ **Utility Component** – Machine learning evaluation.  
 4️⃣ **Analysis Component** – Privacy vs. utility assessment.
 
@@ -55,12 +52,11 @@ To encode categorical values, we consider leveraging the following GitHub tools:
 - **[FeatureTools by Alteryx](https://github.com/alteryx/featuretools)**  
   
 
-
-
-## 🔹 Two Parallel Pipelines
+## 🔹Three Parallel Pipelines
 This section describes the **two parallel approaches** used to process the data:  
 1️⃣ **Anonymization Pipeline**  
 2️⃣ **Synthetic Data Pipeline**  
+3️⃣ **Hybrid Solution Pipeline**
 
 ### **Anonymization Pipeline**
 - Applies different anonymization techniques using **ARX**.
@@ -70,7 +66,7 @@ This section describes the **two parallel approaches** used to process the data:
   - **t-Closeness**
 
 #### **Implementation Details**
-<!-- Add more details here -->
+implementation details are as follows......
 
 ### **Synthetic Data Pipeline**
 This component is responsible for **generating synthetic versions** of the dataset while preserving its statistical and structural properties.
@@ -98,6 +94,18 @@ This component is responsible for **generating synthetic versions** of the datas
 | **Number of Rows Generated** | Determines how many synthetic rows to generate. By default, it is **equal to the original dataset size**. | **Same as original dataset** |
 | **Learning Rate**      | The step size for updating model weights during training. | **0.001** |
 
+### **Hybrid Solution Pipeline**
+The **hybrid approach** integrates **partial anonymization** with **synthetic data generation** to balance privacy and data utility.
+
+### **Configurable Execution Order**
+- The user can **choose the order of operations**:
+  - **Option 1:** Apply **anonymization first**, then generate synthetic data.
+  - **Option 2:** Apply **synthetic data generation first**, then anonymize the generated dataset.
+
+### **Main Functions**
+- **Step 1**: Apply **anonymization OR synthesization first**, based on user selection.
+- **Step 2**: Apply the second transformation (whichever was not applied in Step 1).
+- **Step 3**: Configurable parameters from **both anonymization and synthetic pipelines**.
 
 ## 🔹 Utility Component (Machine Learning Models)
 This component focuses on **evaluating how well the processed datasets** (anonymized, synthetic, hybrid) preserve predictive performance.
