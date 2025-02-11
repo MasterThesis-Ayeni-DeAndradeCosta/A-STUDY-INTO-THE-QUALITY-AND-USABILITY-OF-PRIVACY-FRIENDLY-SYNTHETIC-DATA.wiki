@@ -108,13 +108,33 @@ This component focuses on **evaluating how well the processed datasets** (anonym
 - Random Forest  
 - Decision Tree  
 - Support Vector Machine (SVM)  
+- Users are be able to **select models** to train instead of using all by default.
 
 ### **Evaluation Metrics**
 - Cross-validation accuracy  
 - Precision, Recall, F1-score  
+- _Future Feature_: Support for **AUC-ROC Score** and **Mean Squared Error (MSE)**.
 
-#### **Implementation Details**
-<!-- Add more details here -->
+
+### **Implementation Details**
+#### **1️⃣ Model Training**
+- Each model is trained on **anonymized, synthetic, and hybrid datasets**.
+- Uses **cross-validation** to ensure stable results.
+
+#### **2️⃣ Hyperparameter Tuning**
+- Models currently use **default parameters**.
+- _Future Feature_: Support for **hyperparameter tuning** (e.g., `C` for Logistic Regression, `n_estimators` for Random Forest).
+
+#### **3️⃣ Data Splitting Strategy**
+- Uses **train-test split** (default: 80% train, 20% test). set in the preprocessing component
+- _Future Feature_: Support for **k-fold cross-validation**.
+
+#### **4️⃣ Performance Benchmarking**
+- **Original dataset is used as a baseline** for comparison.
+- **Synthetic & anonymized datasets are evaluated relative to the original**.
+
+#### **5️⃣ Feature Importance (For Explainability)**
+- _Future Feature_: Tree-based models (Random Forest, Decision Tree) could provide **feature importance scores**.
 
 
 ## 🔹 Analysis Component
