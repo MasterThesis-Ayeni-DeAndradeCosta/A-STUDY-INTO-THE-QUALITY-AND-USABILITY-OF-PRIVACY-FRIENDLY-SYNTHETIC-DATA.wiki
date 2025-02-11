@@ -109,12 +109,16 @@ This component focuses on **evaluating how well the processed datasets** (anonym
 - Decision Tree  
 - Support Vector Machine (SVM)  
 - Users are be able to **select models** to train instead of using all by default.
+- _Future Feature_: Support for **regression models** (e.g., Linear Regression, XGBoost). 
 
 ### **Evaluation Metrics**
-- Cross-validation accuracy  
-- Precision, Recall, F1-score  
-- _Future Feature_: Support for **AUC-ROC Score** and **Mean Squared Error (MSE)**.
+- **For Classification Tasks**:
+  - Cross-validation accuracy  
+  - Precision, Recall, F1-score  
+  - _Future Feature_: Support for **AUC-ROC Score** (measuring classifier performance).  
 
+- **For Regression Tasks**:
+  - _Future Feature_: Support for **Mean Squared Error (MSE)** (measuring prediction errors).  
 
 ### **Implementation Details**
 #### **1️⃣ Model Training**
@@ -123,31 +127,40 @@ This component focuses on **evaluating how well the processed datasets** (anonym
 
 #### **2️⃣ Hyperparameter Tuning**
 - Models currently use **default parameters**.
-- _Future Feature_: Support for **hyperparameter tuning** (e.g., `C` for Logistic Regression, `n_estimators` for Random Forest).
+- Support for **hyperparameter tuning**, including:
+  - **Regularization Strength (`C`, `alpha`)**
+  - **Learning Rate (`lr`)** 
+  - **Batch Size (`batch_size`)** 
+  - **Number of Epochs (`epochs`)** 
+
 
 #### **3️⃣ Data Splitting Strategy**
-- Uses **train-test split** (default: 80% train, 20% test). set in the preprocessing component
+- Uses **train-test split** (default: 80% train, 20% test) set in the preprocessing component
 - _Future Feature_: Support for **k-fold cross-validation**.
 
 #### **4️⃣ Performance Benchmarking**
 - **Original dataset is used as a baseline** for comparison.
 - **Synthetic & anonymized datasets are evaluated relative to the original**.
 
-#### **5️⃣ Feature Importance (For Explainability)**
-- _Future Feature_: Tree-based models (Random Forest, Decision Tree) could provide **feature importance scores**.
-
-
 ## 🔹 Analysis Component
 This component is designed to **compare model performance across datasets** and assess the trade-off between **privacy and utility**.
 
 ### **Key Functions**
 - Evaluates **privacy vs. utility trade-off**.
-- Visualizes performance with **bar charts comparing original vs. synthetic data**.
+- Compares ML model performance across:
+  - **Original dataset**
+  - **Anonymized dataset**
+  - **Synthetic dataset**
+  - **Hybrid dataset**
+- Results are presented in a **table** showing:
+  - Accuracy, Precision, Recall, and F1-score (for classification).
+- Visualizes results with:
+  - **Bar charts** comparing accuracy, precision, recall, F1-score.
 
 #### **Implementation Details**
-<!-- Add more details here -->
+- Compute and compare **evaluation metrics** across datasets.
 
-## 🔹 Key Features
+## 🔹 Key Features of Framework
 ✅ **Fully Modular** – Each component can be swapped out.  
 ✅ **Supports Multiple Anonymization & Synthetic Data Methods** – Allows flexible testing.  
 ✅ **Reusable for Future Experiments** – Designed as a **benchmarking framework**, not just a single experiment.  
