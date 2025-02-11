@@ -84,7 +84,9 @@ This component is responsible for **generating synthetic versions** of the datas
 - Trains a model on the original dataset and generates synthetic data.
 - Uses a **configurable number of epochs and batch size**.
 - The number of generated rows is **configurable**, but by default, it matches the number of rows in the original dataset.
-- Uses the **SDV (Synthetic Data Vault) library** for synthetic data generat
+- Uses the **SDV (Synthetic Data Vault) library** for synthetic data generation
+- _Configuring the discriminator-generator update ratio (`discriminator_steps`) could be a **future feature** to provide advanced control over GAN-based models._
+
 
 
 ### **Configurable Parameters**
@@ -96,8 +98,6 @@ This component is responsible for **generating synthetic versions** of the datas
 | **Number of Rows Generated** | Determines how many synthetic rows to generate. By default, it is **equal to the original dataset size**. | **Same as original dataset** |
 | **Learning Rate**      | The step size for updating model weights during training. | **0.001** |
 | **Embedding Dimension** | The size of the latent space used to encode categorical data. | **128** |
-| **Discriminator/Generator Updates** | How often the discriminator and generator are updated per epoch (specific to GAN-based models). | **1:1 ratio** |
-| **Privacy Constraints (if applicable)** | Optional privacy constraints (differential privacy, noise addition). | **None** |
 
 
 ## 🔹 Utility Component (Machine Learning Models)
