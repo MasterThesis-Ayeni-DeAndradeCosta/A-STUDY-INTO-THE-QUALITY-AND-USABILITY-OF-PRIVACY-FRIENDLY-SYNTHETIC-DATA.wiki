@@ -15,7 +15,8 @@ The framework consists of **four main components**, each handling a critical asp
 Each of these components is detailed in the sections below.
 
 ## 🔹 Preprocessing Component
-This component is responsible for **preparing raw datasets** before they enter either the anonymization or synthetic data pipelines.
+The preprocessing component ensures that data is cleaned and formatted properly before being used in the anonymization and synthetic data pipelines.
+
 
 ### **Main Functions**
 - Loads the original dataset.  
@@ -28,14 +29,23 @@ The preprocessing component ensures that data is cleaned and formatted properly 
 
 #### **1️⃣ Loading the Dataset**
 - The dataset is loaded using **Pandas**.
-- Missing values are handled appropriately (either imputed or removed).
-- The dataset is checked for consistency.
+- Handles different delimiters (`","`, `";"`).
+- Checks for duplicate rows and removes them.
+- Ensures column names follow a consistent format.
+- Missing values can be:
+  - **Dropped** (`dropna()`)
+  - Potentially : **Imputed** (Mean, Median, Mode) using `SimpleImputer` from `sklearn`.
 
 #### **2️⃣ Standardizing the Data Format**
 - The separator (`,` or `;`) is detected and handled correctly.
+- Converts column types to appropriate formats (e.g., numeric columns should not be strings).
+- Detects and processes **date/time features**.
+- Ensures categorical columns are properly recognized.
 
 #### **3️⃣ Splitting into Training and Test Sets**
-- The dataset is split into **training (80%)** and **test (20%)** using `train_test_split` from `sklearn`.
+- Uses `train_test_split` from `sklearn` to divide the dataset.
+- **Configurable split ratio**: The `test_size` parameter allows users to define the proportion of data for testing.  
+- Ensures **stratification** for classification tasks (i.e., same class distribution in train/test).
 
 #### **4️⃣ Encoding Categorical Values**
 To encode categorical values, we consider leveraging the following GitHub tools:
