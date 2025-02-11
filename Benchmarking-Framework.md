@@ -32,7 +32,6 @@ The preprocessing component ensures that data is cleaned and formatted properly 
 - The dataset is checked for consistency.
 
 #### **2️⃣ Standardizing the Data Format**
-- Column names are normalized to a standard naming convention.
 - The separator (`,` or `;`) is detected and handled correctly.
 
 #### **3️⃣ Splitting into Training and Test Sets**
@@ -41,7 +40,6 @@ The preprocessing component ensures that data is cleaned and formatted properly 
 #### **4️⃣ Encoding Categorical Values**
 To encode categorical values, we consider leveraging the following GitHub tools:
 - **[Categorical Encoding by Alteryx](https://github.com/alteryx/categorical_encoding/tree/main)**  
-  
 - **[FeatureTools by Alteryx](https://github.com/alteryx/featuretools)**  
   
 
