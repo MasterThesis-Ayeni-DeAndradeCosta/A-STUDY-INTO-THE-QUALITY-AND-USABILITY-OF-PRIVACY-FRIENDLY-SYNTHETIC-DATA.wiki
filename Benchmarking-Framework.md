@@ -23,8 +23,6 @@ This component is responsible for **preparing raw datasets** before they enter e
 - Splits the dataset into **training and test sets**.  
 - Encodes categorical values.
 
----
-
 ### **Implementation Details**
 The preprocessing component ensures that data is cleaned and formatted properly before being used in the anonymization and synthetic data pipelines.
 
@@ -43,12 +41,9 @@ The preprocessing component ensures that data is cleaned and formatted properly 
 #### **4️⃣ Encoding Categorical Values**
 To encode categorical values, we consider leveraging the following GitHub tools:
 - **[Categorical Encoding by Alteryx](https://github.com/alteryx/categorical_encoding/tree/main)**  
-  - Provides various encoding techniques such as:
-    - **Leave-One-Out Encoding** – Reduces overfitting.
-    - **M-Estimate Encoding** – Balances between target mean and global mean.
-
+  
 - **[FeatureTools by Alteryx](https://github.com/alteryx/featuretools)**  
-  - Automates feature engineering, allowing categorical variables to be transformed into meaningful representations.
+  
 
 
 
