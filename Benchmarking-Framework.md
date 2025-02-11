@@ -1,49 +1,99 @@
-
 ## 🔹 Introduction
 This page provides an overview of the **benchmarking framework** used in our Master Thesis:  
 **"A Study on the Quality and Usability of Privacy-Friendly Synthetic Data."**
 
 The goal of this framework is to **systematically evaluate different anonymization and synthetic data techniques** while ensuring that all components are **modular** and interchangeable.
 
+---
 
-## 🔹 Framework Structure
-The framework consists of **four main components**:
+## 🔹 Framework Overview
+The framework consists of **four main components**, each handling a critical aspect of the benchmarking process.
 
-### 1️⃣ **Preprocessing Component**
-   - Loads the original dataset.  
-   - Converts it into a standardized format usable by anonymization and synthetic data methods.  
-   - Splits the dataset into **training and test sets**.
+1️⃣ **Preprocessing Component** – Data preparation and standardization.  
+2️⃣ **Two Parallel Pipelines** – Anonymization and synthetic data generation.  
+3️⃣ **Utility Component** – Machine learning evaluation.  
+4️⃣ **Analysis Component** – Privacy vs. utility assessment.
 
-### 2️⃣ **Two Parallel Pipelines**
-   - **Anonymization Pipeline**: Applies different anonymization techniques using **ARX** (e.g., **k-Anonymity, l-Diversity, t-Closeness**).  
-   - **Synthetic Data Pipeline**: Generates synthetic data using:
-     - **Gaussian Copula** – Captures statistical dependencies.
-     - **CTGAN (Conditional Tabular GAN)** – Handles complex relationships.
-     - **TVAE (Tabular Variational Autoencoder)** – Suitable for structured tabular data.
+Each of these components is detailed in the sections below.
 
-### 3️⃣ **Utility Component (Machine Learning Models)**
-   - Trains **ML models** on the processed datasets (anonymized, synthetic, and hybrid).  
-   - Models used:
-     - Logistic Regression
-     - K-Nearest Neighbors (KNN)
-     - Random Forest
-     - Decision Tree
-     - Support Vector Machine (SVM)
-   - Evaluates how well these datasets **preserve predictive performance**.
+---
 
-### 4️⃣ **Analysis Component**
-   - Compares model performance across datasets.
-   - Evaluates the **privacy vs. utility trade-off**.
-   - Metrics used:
-     - **Cross-validation accuracy**
-     - **Precision, Recall, F1-score**
-   - Visualizes performance with **bar charts comparing original vs. synthetic data.**
+## 🔹 Preprocessing Component
+This component is responsible for **preparing raw datasets** before they enter either the anonymization or synthetic data pipelines.
+
+### **Main Functions**
+- Loads the original dataset.  
+- Converts it into a standardized format usable by anonymization and synthetic data methods.  
+- Splits the dataset into **training and test sets**.
+
+#### **Implementation Details**
+<!-- Add more details here -->
+
+---
+
+## 🔹 Two Parallel Pipelines
+This section describes the **two parallel approaches** used to process the data:  
+1️⃣ **Anonymization Pipeline**  
+2️⃣ **Synthetic Data Pipeline**  
+
+### **Anonymization Pipeline**
+- Applies different anonymization techniques using **ARX**.
+- Supports privacy models like:
+  - **k-Anonymity**
+  - **l-Diversity**
+  - **t-Closeness**
+
+#### **Implementation Details**
+<!-- Add more details here -->
+
+### **Synthetic Data Pipeline**
+- Generates synthetic data using:
+  - **Gaussian Copula** – Captures statistical dependencies.
+  - **CTGAN (Conditional Tabular GAN)** – Handles complex relationships.
+  - **TVAE (Tabular Variational Autoencoder)** – Suitable for structured tabular data.
+
+#### **Implementation Details**
+<!-- Add more details here -->
+
+---
+
+## 🔹 Utility Component (Machine Learning Models)
+This component focuses on **evaluating how well the processed datasets** (anonymized, synthetic, hybrid) preserve predictive performance.
+
+### **Models Used**
+- Logistic Regression  
+- K-Nearest Neighbors (KNN)  
+- Random Forest  
+- Decision Tree  
+- Support Vector Machine (SVM)  
+
+### **Evaluation Metrics**
+- Cross-validation accuracy  
+- Precision, Recall, F1-score  
+
+#### **Implementation Details**
+<!-- Add more details here -->
+
+---
+
+## 🔹 Analysis Component
+This component is designed to **compare model performance across datasets** and assess the trade-off between **privacy and utility**.
+
+### **Key Functions**
+- Evaluates **privacy vs. utility trade-off**.
+- Visualizes performance with **bar charts comparing original vs. synthetic data**.
+
+#### **Implementation Details**
+<!-- Add more details here -->
+
+---
 
 ## 🔹 Key Features
 ✅ **Fully Modular** – Each component can be swapped out.  
 ✅ **Supports Multiple Anonymization & Synthetic Data Methods** – Allows flexible testing.  
 ✅ **Reusable for Future Experiments** – Designed as a **benchmarking framework**, not just a single experiment.  
 
+---
 
 ## 🔹 Supported Datasets
 The framework is designed to handle **any structured tabular dataset**.  
@@ -52,10 +102,12 @@ Currently tested with:
 - **Bank Marketing Dataset** (UCI Repository)
 - **Student Performance Dataset**
 
-To use a different dataset, ensure:
-- It is in CSV format.
-- The target column is clearly defined.
-- Categorical features can be encoded properly.
+### **Dataset Requirements**
+- Must be in CSV format.
+- The target column should be clearly defined.
+- Categorical features should be properly encoded.
+
+---
 
 ## 🔹 How to Use This Framework
 1️⃣ Choose a **dataset** (e.g., Regensburg Pediatric Appendicitis, Bank Marketing).  
