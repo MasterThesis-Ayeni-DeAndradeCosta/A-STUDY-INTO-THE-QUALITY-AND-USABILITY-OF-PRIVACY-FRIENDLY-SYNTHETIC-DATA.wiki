@@ -26,7 +26,6 @@ The preprocessing component ensures that data is cleaned and formatted properly 
 #### **1️⃣ Loading the Dataset**
 - The dataset is loaded using **Pandas**.
 - Handles different delimiters (`","`, `";"`).
-- Checks for duplicate rows and removes them.
 - Ensures column names follow a consistent format.
 - **Missing Values Handling**:
   - **Default**: Missing values are **dropped** using `dropna()`.
