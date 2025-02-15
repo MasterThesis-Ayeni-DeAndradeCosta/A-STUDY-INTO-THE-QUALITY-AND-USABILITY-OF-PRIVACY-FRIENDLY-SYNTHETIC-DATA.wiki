@@ -5,30 +5,44 @@ This section describes the **folder and file structure** of the **Master Thesis 
 
 Each folder serves a specific purpose, organizing scripts, data, and documentation.
 
+## **Explanation of Key Components**
+### **1️⃣ configs/**
+- Contains **YAML configuration files** for running different components of the benchmarking pipeline.
+- **`benchmark_config.yaml`** → Defines dataset paths, preprocessing parameters, and encoding strategies.
+- **`model_config.yaml`** → Stores machine learning model settings.
 
-## **🛠️ Explanation of Key Components**
-### **1️⃣ datasets/**
-- Stores all **original and synthetic datasets**.
-- **`original/`** contains raw, unprocessed data.
-- **`synthetic/`** contains artificially generated data.
+### **2️⃣ datasets/**
+- Stores all **original, anonymized, and synthetic datasets**.
+- **`original/`** → Contains raw, unprocessed data.
+- **`anonymized/`** → Contains datasets after privacy-preserving transformations.
+- **`synthetic/`** → Contains artificially generated data.
 
-### **2️⃣ notebooks/**
+### **3️⃣ notebooks/**
 - Contains **Jupyter notebooks** for testing, visualization, and exploratory analysis.
-- **`Pipeline.ipynb`** runs the full **data processing workflow**.
+- **`Pipeline.ipynb`** → Runs the full **data processing workflow**.
 
-### **3️⃣ src/**
-This folder contains all core scripts for **data processing, model training, synthetic data generation, and evaluation**.
+### **4️⃣ src/**
+This folder contains all core scripts for **data processing, preprocessing, model training, synthetic data generation, and evaluation**.
 
-#### 📌 **dataOperations/**
+####  **preprocessing/**
+- **`data_loader.py`** → Loads datasets from file paths and extracts metadata.
+- **`missing_value_handler.py`** → Handles missing values in datasets using strategies (`drop`, `mean`, `median`, `mode`).
+- **`encoding.py`** → Encodes categorical features using **Binary Encoding**.
+- **`__init__.py`** → Makes this directory a **Python module**, enabling imports.
+
+#### **dataOperations/**
 - **`generate_synthetic_data()`** → Generates synthetic data from real datasets using SDV models.
 - **`evaluate_synthetic_data()`** → Assesses the statistical similarity between original and synthetic datasets.
 
-#### 📌 **modelOperations/**
+####  **modelOperations/**
 - **`prepare_original_data()`** → Cleans and splits original datasets for ML training.
 - **`prepare_synthetic_data()`** → Processes synthetic data for ML training.
-- **`encode_categorical_features()`** → One-hot encodes categorical features to ensure compatibility with ML models.
 - **`train_models()`** → Trains multiple ML models on both original and synthetic datasets.
 - **`evaluate_models()`** → Computes accuracy, precision, recall, and F1-score for each model.
+
+####  **benchmarking/**
+- **`run_benchmarks.py`** → Executes preprocessing workflows using YAML configurations.
+- **`benchmark_config.yaml`** → Defines dataset paths and preprocessing parameters.
 
 #### 📌 **synthesizers/**
 - **`CTGAN`**, **`Gaussian Copula`**, **`TVAE`** → Models for generating synthetic tabular data.
@@ -36,11 +50,18 @@ This folder contains all core scripts for **data processing, model training, syn
 #### 📌 **visualization/**
 - **`visualize_model_performance()`** → Plots accuracy and precision comparisons between models trained on real vs. synthetic data.
 
-### **4️⃣ outputs/**
+### **5️⃣ scripts/**
+- **`run_benchmarks.py`** → Loads configuration from YAML, runs preprocessing, and outputs processed data.
+- **`run_anonymization.py`** → Applies anonymization to datasets before generating synthetic data.
+- **`run_synthetic.py`** → Generates synthetic datasets and evaluates their quality.
+
+### **6️⃣ outputs/**
 - Stores results, graphs, or generated files.
 
-### **5️⃣ tests/**
-- Unit tests for code validation and reproducibility.
+### **7️⃣ tests/**
+- **`notebook_tests/`** → Jupyter-based tests for ensuring correctness of preprocessing workflows.
+- **`unit_tests/`** → Unit tests for preprocessing, benchmarking, and model evaluation.
+
 
 ## Data Anonymization Using ARX
 
@@ -76,6 +97,15 @@ Once anonymization is complete, the program provides key metrics to assess data 
 
 Finally, the anonymized dataset is saved as a new CSV file, preserving the structure of the original data while ensuring privacy compliance.
 
+### **Key Configuration Example (`benchmark_config.yaml`):**
+```yaml
+dataset:
+  path: datasets/original/loan.csv
+  separator: ","
+  target_column: "Loan_Status"
+preprocessing:
+  handle_missing_values: "drop"
+  encoding_type: "binary"
 
 ## Handling Large Files in GitHub
 
