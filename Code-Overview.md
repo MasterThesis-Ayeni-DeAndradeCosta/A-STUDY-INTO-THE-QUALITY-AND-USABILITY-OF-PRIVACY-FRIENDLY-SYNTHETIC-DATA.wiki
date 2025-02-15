@@ -97,15 +97,6 @@ Once anonymization is complete, the program provides key metrics to assess data 
 
 Finally, the anonymized dataset is saved as a new CSV file, preserving the structure of the original data while ensuring privacy compliance.
 
-### **Key Configuration Example (`benchmark_config.yaml`):**
-```yaml
-dataset:
-  path: datasets/original/loan.csv
-  separator: ","
-  target_column: "Loan_Status"
-preprocessing:
-  handle_missing_values: "drop"
-  encoding_type: "binary"
 
 ## Handling Large Files in GitHub
 
@@ -122,3 +113,13 @@ Instead of storing large files directly in Git, we used **Git LFS (Large File St
 1. **Installed Git LFS**:
    ```sh
    git lfs install
+
+### **Key Configuration Example (`benchmark_config.yaml`):**
+```yaml
+dataset:
+  path: datasets/original/loan.csv
+  separator: ","
+  target_column: "Loan_Status"
+preprocessing:
+  handle_missing_values: "drop"
+  encoding_type: "binary"
