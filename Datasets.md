@@ -50,3 +50,39 @@
   - 299,285 instances.  
   - 41 features.  
 - **Description:** This dataset contains census data from the 1994 and 1995 U.S. Census Bureau Current Population Surveys. It includes a mix of demographic, economic, and employment-related features. The classification task involves predicting whether an individual's total income is above or below $50,000 annually (binary classification). The data covers several demographic categories such as age, marital status, education, race, and occupation.  
+
+# Currently Testing
+
+## Census Income
+- **Name:** Census Income  
+- **Source:** UCI Machine Learning Repository  
+- **Link:** [Census Income](https://archive.ics.uci.edu/dataset/20/census+income)  
+- **Size:** 48,842 instances, 14 features.  
+- **Description:** Census data collected from the U.S. Census Bureau in 1994, used for income classification. It contains demographic and economic attributes to predict whether an individual's income exceeds $50,000 per year.
+
+---
+
+## Diabetes 130-US Hospitals for Years 1999-2008
+- **Name:** Diabetes 130-US Hospitals  
+- **Source:** UCI Machine Learning Repository  
+- **Link:** [Diabetes 130-US Hospitals](https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008)  
+- **Size:** 101,766 instances, 50 features.  
+- **Description:** A dataset collected from 130 hospitals in the U.S. over a decade, focusing on diabetic patient encounters. It contains demographic, diagnostic, and treatment-related features to analyze patterns in diabetes care.
+
+---
+
+## Default of Credit Card Clients
+- **Name:** Default of Credit Card Clients  
+- **Source:** UCI Machine Learning Repository  
+- **Link:** [Default of Credit Card Clients](https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients)  
+- **Size:** 30,000 instances, 24 features.  
+- **Description:** A dataset containing financial and demographic information of credit card users in Taiwan. The goal is to predict the probability of default payments based on past transactions and user characteristics.
+
+---
+
+## Online Shoppers Purchasing Intention Dataset
+- **Name:** Online Shoppers Purchasing Intention  
+- **Source:** UCI Machine Learning Repository  
+- **Link:** [Online Shoppers Purchasing Intention](https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset)  
+- **Size:** 12,330 instances, 17 features.  
+- **Description:** A dataset containing behavioral data of online shoppers collected from an e-commerce website. It includes information on session duration, product views, and customer behavior to predict purchasing intent.
