@@ -11,8 +11,8 @@
 ## 🖥️ Codebase
 - [Code Overview](Code-Overview)
   - [Structure Overview](Code-Overview#structure-overview)
+  - [Explanation of Key Components](Code-Overview#explanation-of-key-components)
   - [Handling Large Files](Code-Overview#handling-large-files)
-  - [Project Structure](Code-Overview#project-structure)
 - [Preprocessing](Preprocessing)
 - [Synthesization Pipeline](Synthesization-Pipeline)
 
