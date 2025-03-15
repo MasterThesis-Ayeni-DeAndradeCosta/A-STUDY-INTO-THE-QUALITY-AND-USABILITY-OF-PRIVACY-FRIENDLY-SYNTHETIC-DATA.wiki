@@ -6,6 +6,107 @@ Each folder serves a specific purpose, organizing scripts, data, and documentati
 
 ---
 
+## **Structure Overview**
+
+MASTERTHESISCODE/
+│── .vscode/
+│── artifacts/
+│   ├── synthesizers/
+│   │   ├── bankMarketing_CTGAN_synthesizer.pkl
+│   │   ├── bankMarketing_GaussianCopula_synthesizer.pkl
+│   │   ├── bankMarketing_TVAE_synthesizer.pkl
+│   │   ├── loan_CTGAN_synthesizer.pkl
+│   │   ├── loan_GaussianCopula_synthesizer.pkl
+│   │   ├── loan_TVAE_synthesizer.pkl
+│   │   ├── studentPerformance_CTGAN_synthesizer.pkl
+│   │   ├── studentPerformance_GaussianCopula_synthesizer.pkl
+│   │   ├── studentPerformance_TVAE_synthesizer.pkl
+│── bin/
+│── configs/
+│   ├── benchmark_config.yaml
+│── datasets/
+│   ├── anonymized/
+│   ├── cleaned/
+│   ├── original/
+│   ├── synthetic/
+│   ├── test/
+│── lib/
+│   ├── libarx-3.9.1.jar
+│   ├── snakeyaml-2.4.jar
+│── outputs/
+│   ├── bankMarketing_2025-02-27_15-01-15/
+│   ├── bankMarketing_2025-03-02_16-33-13/
+│   ├── bankMarketing_2025-03-02_16-34-16/
+│   ├── bankMarketing_2025-03-02_16-35-57/
+│   ├── loan_2025-03-01_11-46-04/
+│── scripts/
+│   ├── run_anonymization.py
+│   ├── run_benchmarks.py
+│   ├── run_hybrid.py
+│   ├── run_preprocessing.py
+│   ├── run_synthetic.py
+│   ├── run_utility.py
+│── src/
+│   ├── anonymization/
+│   │   ├── anonymARXj/
+│   │   │   ├── .idea/
+│   │   │   ├── bin/
+│   │   │   ├── libraries/
+│   │   │   ├── src/
+│   │   │   │   ├── executable/
+│   │   │   │   ├── hierarchies/
+│   │   │   │   ├── hierarchies_studentPerformance/
+│   │   │   │   ├── META-INF/
+│   │   │   │   ├── AnonymizationManager.java
+│   │   │   │   ├── AnonymizationModel.java
+│   │   │   │   ├── ConfigLoader.java
+│   │   │   │   ├── DataVisualizer.java
+│   │   │   │   ├── Main.java
+│   │   │   ├── config.yaml
+│   ├── custom/
+│   │   ├── model/
+│   │   │   ├── base_model.py
+│   │   ├── synthesizer/
+│   │   │   ├── __init__.py
+│   │   │   ├── base_synthesizer.py
+│   │   │   ├── custom_synthesizer.py
+│   │   ├── __init__.py
+│   ├── modelOperations/
+│   │   ├── __init__.py
+│   │   ├── baseModel.py
+│   │   ├── evaluation_metrics.py
+│   │   ├── ml_data_preprocessing.py
+│   │   ├── model_evaluation.py
+│   │   ├── model_registry.py
+│   │   ├── model_training.py
+│   │   ├── models.py
+│   ├── output_utils/
+│   │   ├── __init__.py
+│   │   ├── logger.py
+│   │   ├── output_manager.py
+│   │   ├── report_generator.py
+│   │   ├── visualization_saver.py
+│   ├── preprocessing/
+│   │   ├── __pycache__/
+│   │   ├── __init__.py
+│   │   ├── data_loader.py
+│   │   ├── encoding.py
+│   │   ├── missing_value_handler.py
+│   ├── synthetic_pipeline/
+│   │   ├── __pycache__/
+│   │   ├── data_synthesis.py
+│   │   ├── synthetic_evaluation.py
+│   ├── visualization/
+│   │   ├── __pycache__/
+│   │   ├── plot_results.py
+│   │   ├── result_visualization.py
+│   │   ├── __init__.py
+│── tests/
+│── .gitattributes
+│── README.md
+
+---
+
 ## **Explanation of Key Components**
 
 ### **1️⃣ configs/**
