@@ -15,6 +15,7 @@
   - [Handling Large Files](Code-Overview#handling-large-files)
 - [Preprocessing](Preprocessing)
 - [Synthesization Pipeline](Synthesization-Pipeline)
+- [Benchmark Pipeline Automation](Benchmark-Pipeline-Automation)
 
 ## 🔍 Hybrid Solution
 - [Anonymous Data](Anonymous-Data)
