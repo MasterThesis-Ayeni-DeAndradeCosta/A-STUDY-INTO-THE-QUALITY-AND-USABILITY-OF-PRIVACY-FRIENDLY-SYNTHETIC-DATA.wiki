@@ -10,16 +10,10 @@ Each folder serves a specific purpose, organizing scripts, data, and documentati
 MASTERTHESISCODE/
 ├── .vscode/
 ├── artifacts/
-│   ├── synthesizers/
-│   │   ├── bankMarketing_CTGAN_synthesizer.pkl
-│   │   ├── bankMarketing_GaussianCopula_synthesizer.pkl
-│   │   ├── bankMarketing_TVAE_synthesizer.pkl
-│   │   ├── loan_CTGAN_synthesizer.pkl
-│   │   ├── loan_GaussianCopula_synthesizer.pkl
-│   │   ├── loan_TVAE_synthesizer.pkl
-│   │   ├── studentPerformance_CTGAN_synthesizer.pkl
-│   │   ├── studentPerformance_GaussianCopula_synthesizer.pkl
-│   │   ├── studentPerformance_TVAE_synthesizer.pkl
+│   └── synthesizers/
+│       └── *.pkl
+├── automation/
+│   └── benchmarks_batch_runner.py
 ├── bin/
 ├── configs/
 │   ├── benchmark_config.yaml
@@ -29,23 +23,29 @@ MASTERTHESISCODE/
 │   ├── original/
 │   ├── synthetic/
 │   ├── test/
+│   └── train/
 ├── lib/
 │   ├── libarx-3.9.1.jar
 │   ├── snakeyaml-2.4.jar
 ├── outputs/
-│   ├── bankMarketing_2025-02-27_15-01-15/
-│   ├── bankMarketing_2025-03-02_16-33-13/
-│   ├── bankMarketing_2025-03-02_16-34-16/
-│   ├── bankMarketing_2025-03-02_16-35-57/
-│   ├── loan_2025-03-01_11-46-04/
+│   ├── batch/
+│   │   └── <dataset>_batch_<timestamp>/
+│   │       ├── <param_combo_run>/
+│   │       │   ├── model_performance.csv
+│   │       │   └── analysis/
+│   │       └── batch_analysis/
+│   └── singular/
 ├── scripts/
+│   ├── run_analysis.py
 │   ├── run_anonymization.py
 │   ├── run_benchmarks.py
 │   ├── run_hybrid.py
 │   ├── run_preprocessing.py
 │   ├── run_synthetic.py
-│   ├── run_utility.py
+│   └── run_utility.py
 ├── src/
+│   ├── analysis/
+│   │   └── batch_analysis.py
 │   ├── anonymization/
 │   │   ├── anonymARXj/
 │   │   │   ├── .idea/
