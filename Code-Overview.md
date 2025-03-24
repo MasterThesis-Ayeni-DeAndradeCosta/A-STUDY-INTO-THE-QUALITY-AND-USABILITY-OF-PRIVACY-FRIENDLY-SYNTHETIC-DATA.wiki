@@ -121,7 +121,7 @@ MASTERTHESISCODE/
 
 ---
 
-### ** 3️⃣ datasets/**
+### **3️⃣ datasets/**
 - Stores all **original, anonymized, cleaned, and synthetic datasets**.
 - **original/** → Raw datasets before any processing.
 - **cleaned/** → Datasets after preprocessing (handling missing values, encoding).
@@ -131,7 +131,7 @@ MASTERTHESISCODE/
 
 ---
 
-### ** 4️⃣ artifacts/**
+### **4️⃣ artifacts/**
 - Stores **trained synthetic data generators (synthesizers)**.
 - Each .pkl file corresponds to a trained synthesizer for a specific dataset and model.
 - Examples:
