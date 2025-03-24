@@ -109,6 +109,12 @@ MASTERTHESISCODE/
 
 ## **Explanation of Key Components**
 
+### **1️⃣ automation/**
+- **`benchmarks_batch_runner.py`** → Automates **batch benchmarking** with parameter sweeps.  
+  It dynamically varies configuration values (e.g., epochs, k-anonymity), executes the benchmarks for each parameter combination, and stores results in `outputs/batch/`. It also triggers batch-level result analysis.
+
+---
+
 ### **1️⃣ configs/**
 - Stores **YAML configuration files** for controlling different aspects of the benchmarking pipeline.
 - **benchmark_config.yaml** → Defines dataset paths, preprocessing parameters, encoding strategies, and model settings.
