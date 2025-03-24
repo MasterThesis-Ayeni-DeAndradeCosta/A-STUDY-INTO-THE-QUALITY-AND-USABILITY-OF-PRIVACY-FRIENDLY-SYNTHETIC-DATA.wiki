@@ -115,13 +115,13 @@ MASTERTHESISCODE/
 
 ---
 
-### **1️⃣ configs/**
+### **2️⃣ configs/**
 - Stores **YAML configuration files** for controlling different aspects of the benchmarking pipeline.
 - **benchmark_config.yaml** → Defines dataset paths, preprocessing parameters, encoding strategies, and model settings.
 
 ---
 
-### **2️⃣ datasets/**
+### ** 3️⃣ datasets/**
 - Stores all **original, anonymized, cleaned, and synthetic datasets**.
 - **original/** → Raw datasets before any processing.
 - **cleaned/** → Datasets after preprocessing (handling missing values, encoding).
@@ -131,7 +131,7 @@ MASTERTHESISCODE/
 
 ---
 
-### **3️⃣ artifacts/**
+### ** 4️⃣ artifacts/**
 - Stores **trained synthetic data generators (synthesizers)**.
 - Each .pkl file corresponds to a trained synthesizer for a specific dataset and model.
 - Examples:
@@ -141,7 +141,7 @@ MASTERTHESISCODE/
 
 ---
 
-### **4️⃣ lib/**
+### **5️⃣ lib/**
 - Contains external **Java libraries** used for anonymization.
 - Example files:
   - libarx-3.9.1.jar (ARX anonymization tool)
@@ -149,7 +149,7 @@ MASTERTHESISCODE/
 
 ---
 
-### **5️⃣ outputs/**
+### **6️⃣ outputs/**
 - Stores **benchmarking results**, including logs, reports, and generated data.
 - Each experiment run creates a new timestamped folder, such as:
   - bankMarketing_2025-03-02_16-33-13
@@ -157,7 +157,7 @@ MASTERTHESISCODE/
 
 ---
 
-### **6️⃣ scripts/**
+### **7️⃣ scripts/**
 - Contains **high-level execution scripts** for running different parts of the pipeline.
 - **run_preprocessing.py** → Handles dataset preprocessing.
 - **run_anonymization.py** → Applies anonymization techniques.
@@ -168,7 +168,7 @@ MASTERTHESISCODE/
 
 ---
 
-### **7️⃣ src/**
+### **8️⃣  src/**
 This folder contains all core scripts for **data preprocessing, anonymization, synthetic data generation, machine learning, and evaluation**.
 
 #### **anonymization/anonymARXj/**
@@ -218,7 +218,7 @@ This folder contains all core scripts for **data preprocessing, anonymization, s
 
 ---
 
-### **8️⃣ tests/**
+### **9️⃣tests/**
 - Contains **unit tests** for preprocessing, benchmarking, and model evaluation.
 
 ---
