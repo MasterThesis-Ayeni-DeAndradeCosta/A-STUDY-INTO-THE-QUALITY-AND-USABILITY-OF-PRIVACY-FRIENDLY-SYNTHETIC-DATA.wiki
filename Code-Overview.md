@@ -1,4 +1,3 @@
-
 ## 📂 Project Structure
 
 This section describes the **folder and file structure** of the **Master Thesis Code** repository.  
@@ -11,215 +10,147 @@ Each folder serves a specific purpose, organizing scripts, data, and documentati
 MASTERTHESISCODE/
 ├── .vscode/
 ├── artifacts/
-│   ├── synthesizers/
-│   │   ├── bankMarketing_CTGAN_synthesizer.pkl
-│   │   ├── bankMarketing_GaussianCopula_synthesizer.pkl
-│   │   ├── bankMarketing_TVAE_synthesizer.pkl
-│   │   ├── loan_CTGAN_synthesizer.pkl
-│   │   ├── loan_GaussianCopula_synthesizer.pkl
-│   │   ├── loan_TVAE_synthesizer.pkl
-│   │   ├── studentPerformance_CTGAN_synthesizer.pkl
-│   │   ├── studentPerformance_GaussianCopula_synthesizer.pkl
-│   │   ├── studentPerformance_TVAE_synthesizer.pkl
+│   └── synthesizers/
+│       └── *.pkl
+├── automation/
+│   └── benchmarks_batch_runner.py
 ├── bin/
 ├── configs/
-│   ├── benchmark_config.yaml
+│   └── benchmark_config.yaml
 ├── datasets/
 │   ├── anonymized/
 │   ├── cleaned/
 │   ├── original/
 │   ├── synthetic/
 │   ├── test/
+│   └── train/
 ├── lib/
 │   ├── libarx-3.9.1.jar
-│   ├── snakeyaml-2.4.jar
+│   └── snakeyaml-2.4.jar
 ├── outputs/
-│   ├── bankMarketing_2025-02-27_15-01-15/
-│   ├── bankMarketing_2025-03-02_16-33-13/
-│   ├── bankMarketing_2025-03-02_16-34-16/
-│   ├── bankMarketing_2025-03-02_16-35-57/
-│   ├── loan_2025-03-01_11-46-04/
+│   ├── batch/
+│   │   └── <dataset>_batch_<timestamp>/
+│   │       ├── <param_combo_run>/
+│   │       │   ├── model_performance.csv
+│   │       │   └── analysis/
+│   │       └── batch_analysis/
+│   └── singular/
 ├── scripts/
+│   ├── run_analysis.py
 │   ├── run_anonymization.py
 │   ├── run_benchmarks.py
 │   ├── run_hybrid.py
 │   ├── run_preprocessing.py
 │   ├── run_synthetic.py
-│   ├── run_utility.py
+│   └── run_utility.py
 ├── src/
+│   ├── analysis/
+│   │   ├── __init__.py
+│   │   └── batch_analysis.py
 │   ├── anonymization/
-│   │   ├── anonymARXj/
-│   │   │   ├── .idea/
-│   │   │   ├── bin/
-│   │   │   ├── libraries/
-│   │   │   ├── src/
-│   │   │   │   ├── executable/
-│   │   │   │   ├── hierarchies/
-│   │   │   │   ├── hierarchies_studentPerformance/
-│   │   │   │   ├── META-INF/
-│   │   │   │   ├── AnonymizationManager.java
-│   │   │   │   ├── AnonymizationModel.java
-│   │   │   │   ├── ConfigLoader.java
-│   │   │   │   ├── DataVisualizer.java
-│   │   │   │   ├── Main.java
-│   │   │   ├── config.yaml
+│   │   └── anonymARXj/
+│   │       └── src/
+│   │           ├── AnonymizationManager.java
+│   │           ├── AnonymizationModel.java
+│   │           ├── ConfigLoader.java
+│   │           ├── DataVisualizer.java
+│   │           └── Main.java
 │   ├── custom/
-│   │   ├── model/
-│   │   │   ├── base_model.py
-│   │   ├── synthesizer/
-│   │   │   ├── __init__.py
-│   │   │   ├── base_synthesizer.py
-│   │   │   ├── custom_synthesizer.py
-│   │   ├── __init__.py
+│   │   └── synthesizer/
+│   │       ├── __init__.py
+│   │       ├── base_synthesizer.py
+│   │       └── custom_synthesizer.py
 │   ├── modelOperations/
-│   │   ├── __init__.py
-│   │   ├── baseModel.py
-│   │   ├── evaluation_metrics.py
-│   │   ├── ml_data_preprocessing.py
-│   │   ├── model_evaluation.py
-│   │   ├── model_registry.py
-│   │   ├── model_training.py
-│   │   ├── models.py
+│   │   └── *.py
 │   ├── output_utils/
-│   │   ├── __init__.py
-│   │   ├── logger.py
-│   │   ├── output_manager.py
-│   │   ├── report_generator.py
-│   │   ├── visualization_saver.py
+│   │   └── *.py
 │   ├── preprocessing/
-│   │   ├── __pycache__/
-│   │   ├── __init__.py
-│   │   ├── data_loader.py
-│   │   ├── encoding.py
-│   │   ├── missing_value_handler.py
+│   │   └── *.py
 │   ├── synthetic_pipeline/
-│   │   ├── __pycache__/
-│   │   ├── data_synthesis.py
-│   │   ├── synthetic_evaluation.py
-│   ├── visualization/
-│   │   ├── __pycache__/
-│   │   ├── plot_results.py
-│   │   ├── result_visualization.py
-│   │   ├── __init__.py
+│   │   └── *.py
+│   └── visualization/
+│       └── *.py
 ├── tests/
 ├── .gitattributes
-├── README.md
+└── README.md
 </pre>
 
 ---
 
 ## **Explanation of Key Components**
 
-### **1️⃣ configs/**
-- Stores **YAML configuration files** for controlling different aspects of the benchmarking pipeline.
-- **`benchmark_config.yaml`** → Defines dataset paths, preprocessing parameters, encoding strategies, and model settings.
+### **1️⃣ automation/**
+- **`benchmarks_batch_runner.py`** → Automates **batch benchmarking** with parameter sweeps.  
+  It dynamically varies configuration values (e.g., epochs, k-anonymity), executes the benchmarks for each parameter combination, and stores results in `outputs/batch/`. It also triggers batch-level result analysis.
 
 ---
 
-### **2️⃣ datasets/**
-- Stores all **original, anonymized, cleaned, and synthetic datasets**.
-- **`original/`** → Raw datasets before any processing.
-- **`cleaned/`** → Datasets after preprocessing (handling missing values, encoding).
-- **`anonymized/`** → Datasets after anonymization transformations.
-- **`synthetic/`** → Artificially generated datasets.
-- **`test/`** → Test datasets for validation.
+### **2️⃣ outputs/**
+- **`batch/`** → Stores **batch benchmark run outputs**. Each run is organized in timestamped folders containing individual run outputs (`model_performance.csv`, `analysis/`) and a shared `batch_analysis/` folder for combined results, interactive plots, and Excel summaries.
+- **`singular/`** → Stores outputs from **single benchmark runs** executed without parameter variation.
 
 ---
 
-### **3️⃣ artifacts/**
-- Stores **trained synthetic data generators (synthesizers)**.
-- Each `.pkl` file corresponds to a trained synthesizer for a specific dataset and model.
-- Examples:
-  - `bankMarketing_CTGAN_synthesizer.pkl`
-  - `loan_TVAE_synthesizer.pkl`
-  - `studentPerformance_GaussianCopula_synthesizer.pkl`
+### **3️⃣ scripts/**
+- **`run_analysis.py`** → Performs detailed analysis for a **single benchmark run**, generating interactive plots and Excel summaries.
+- **`run_anonymization.py`**, **`run_benchmarks.py`**, **`run_hybrid.py`**, **`run_preprocessing.py`**, **`run_synthetic.py`**, **`run_utility.py`** → Execute different parts of the pipeline including anonymization, synthetic generation, benchmarking, and utility model evaluation.
 
 ---
 
-### **4️⃣ lib/**
-- Contains external **Java libraries** used for anonymization.
-- Example files:
-  - `libarx-3.9.1.jar` (ARX anonymization tool)
-  - `snakeyaml-2.4.jar` (YAML parsing library)
+### **4️⃣ src/analysis/**
+- **`batch_analysis.py`** → Aggregates all individual batch run results into combined datasets, plots performance metrics (e.g., Accuracy vs. Epochs), and exports Excel summaries for **batch benchmarking** results.
 
 ---
 
-### **5️⃣ outputs/**
-- Stores **benchmarking results**, including logs, reports, and generated data.
-- Each experiment run creates a new timestamped folder, such as:
-  - `bankMarketing_2025-03-02_16-33-13`
-  - `loan_2025-03-01_11-46-04`
+### **5️⃣ configs/**
+- Stores **YAML configuration files** controlling various pipeline aspects.
+- **`benchmark_config.yaml`** → Defines dataset paths, preprocessing settings, encoding type, synthesis and anonymization parameters, and utility model settings.
 
 ---
 
-### **6️⃣ scripts/**
-- Contains **high-level execution scripts** for running different parts of the pipeline.
-- **`run_preprocessing.py`** → Handles dataset preprocessing.
-- **`run_anonymization.py`** → Applies anonymization techniques.
-- **`run_synthetic.py`** → Generates synthetic datasets.
-- **`run_benchmarks.py`** → Runs the full benchmarking pipeline.
-- **`run_utility.py`** → Manages ML model training and evaluation.
-- **`run_hybrid.py`** → Integrates anonymization and synthetic data generation into a hybrid solution.
+### **6️⃣ datasets/**
+- Stores all datasets involved in the project.
+  - **`original/`** → Raw datasets before processing.
+  - **`cleaned/`** → After preprocessing (e.g., missing value handling, encoding).
+  - **`anonymized/`** → After anonymization via ARX.
+  - **`synthetic/`** → Artificially generated data from synthesizers.
+  - **`test/`**, **`train/`** → Optional splits for ML model training/testing.
 
 ---
 
-### **7️⃣ src/**
-This folder contains all core scripts for **data preprocessing, anonymization, synthetic data generation, machine learning, and evaluation**.
-
-#### **anonymization/anonymARXj/**
-- Java-based **ARX anonymization framework**.
-- Includes:
-  - `AnonymizationManager.java`
-  - `AnonymizationModel.java`
-  - `ConfigLoader.java`
-  - `DataVisualizer.java`
-  - `Main.java`
-- Supports **hierarchies** for attributes in datasets.
-
-#### **custom/**
-- Contains **custom models and synthesizers**.
-- **`model/base_model.py`** → Base model implementation.
-- **`synthesizer/base_synthesizer.py`** → Abstract class for custom synthesizers.
-- **`synthesizer/custom_synthesizer.py`** → Custom synthesizer implementation.
-
-#### **modelOperations/**
-- Contains all scripts related to **machine learning model training and evaluation**.
-- **`ml_data_preprocessing.py`** → Prepares datasets for ML training.
-- **`model_training.py`** → Trains ML models.
-- **`model_evaluation.py`** → Evaluates model performance.
-- **`evaluation_metrics.py`** → Defines accuracy, precision, recall, F1-score, AUC-ROC, etc.
-
-#### **output_utils/**
-- Handles **logging, report generation, and output management**.
-- **`output_manager.py`** → Creates structured output directories.
-- **`report_generator.py`** → Saves preprocessing and model evaluation reports.
-- **`logger.py`** → Manages logging.
-
-#### **preprocessing/**
-- Handles **dataset loading, encoding, and missing value handling**.
-- **`data_loader.py`** → Loads datasets from files.
-- **`encoding.py`** → Encodes categorical features.
-- **`missing_value_handler.py`** → Handles missing values using strategies like `drop`, `mean`, `median`, `mode`.
-
-#### **synthetic_pipeline/**
-- Implements **synthetic data generation and evaluation**.
-- **`data_synthesis.py`** → Loads or trains synthesizers (CTGAN, TVAE, Gaussian Copula).
-- **`synthetic_evaluation.py`** → Evaluates synthetic data quality.
-
-#### **visualization/**
-- Generates visualizations for model performance and data evaluation.
-- **`plot_results.py`** → Creates plots for synthetic vs. real data.
-- **`result_visualization.py`** → Visualizes ML model performance.
+### **7️⃣ artifacts/**
+- Stores **trained synthesizer models** (`*.pkl`), categorized by dataset and synthesizer type (CTGAN, TVAE, GaussianCopula, etc.).
 
 ---
 
-### **8️⃣ tests/**
-- Contains **unit tests** for preprocessing, benchmarking, and model evaluation.
+### **8️⃣ lib/**
+- External **Java libraries** required for anonymization.
+  - **`libarx-3.9.1.jar`** → ARX anonymization tool.
+  - **`snakeyaml-2.4.jar`** → YAML parsing for Java-based config.
 
 ---
 
+### **9️⃣ src/custom/**
+- Contains user-defined **custom synthesizers**.
+  - **`base_synthesizer.py`** → Abstract base class for custom synthesizers.
+  - **`custom_synthesizer.py`** → Implementation of a user-defined synthesizer.
 
+---
 
+### **🔟 src/modelOperations/**, **output_utils/**, **preprocessing/**, **synthetic_pipeline/**, **visualization/**
+- Scripts handling ML model training, evaluation, data encoding, synthetic data generation, and result visualization.
+- Key files include:
+  - **`ml_data_preprocessing.py`**, **`model_training.py`**, **`model_evaluation.py`**
+  - **`data_synthesis.py`**, **`synthetic_evaluation.py`**
+  - **`plot_results.py`**, **`result_visualization.py`**
+  - **`logger.py`**, **`output_manager.py`**, **`report_generator.py`**
+
+---
+
+### **tests/**
+- Unit tests for verifying core pipeline functionality.
+
+---
 
 ## Handling Large Files in GitHub
 
@@ -236,13 +167,3 @@ Instead of storing large files directly in Git, we used **Git LFS (Large File St
 1. **Installed Git LFS**:
    ```sh
    git lfs install
-
-### **Key Configuration Example (`benchmark_config.yaml`):**
-```yaml
-dataset:
-  path: datasets/original/loan.csv
-  separator: ","
-  target_column: "Loan_Status"
-preprocessing:
-  handle_missing_values: "drop"
-  encoding_type: "binary"
